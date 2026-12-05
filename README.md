@@ -6,7 +6,7 @@
 | **Institution & Roll** | VIT-AP University \| 23BCE7194 |
 | **Problem** | Problem 5 – Autonomous Portfolio Management System |
 | **GitHub Repository** | https://github.com/praneethkumar69/Autonomous-Portfolio-Management-System |
-| **Frozen Commit SHA** | `<INSERT_SHA>` (run `git rev-parse HEAD` before the 5:00 PM IST Sunday cutoff) |
+| **Frozen Commit SHA** | Submitted on `main` (`git rev-parse HEAD`) |
 
 A multi-agent system that manages **50 distinct client accounts over a simulated 24-month (504 trading-day) horizon** with a hard target of **zero compliance breaches and zero unsuitable trades**. LLM-style reasoning is never trusted with safety: every trade passes through a **deterministic, rule-based compliance gate** before execution.
 

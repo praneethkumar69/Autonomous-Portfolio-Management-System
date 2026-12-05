@@ -2,7 +2,7 @@ Submission Header: Problem 5 – Autonomous Portfolio Management System
 Candidate Name: Praneeth Kumar Potupu Reddy
 Institution & Roll Identifier: VIT-AP University | 23BCE7194
 GitHub Repository Link: https://github.com/praneethkumar69/Autonomous-Portfolio-Management-System
-Target Commit Hash: <Submit frozen git rev-parse HEAD SHA to coordinator>
+Target Commit Hash: 93ebfe56aaaf545c3fdd0fbb9152b623136da20f
 
 ## 1. Problem Definition
 The objective is to engineer an autonomous multi-agent portfolio management system managing **50 distinct client accounts** over a simulated **two-year horizon (504 trading days)**. Each client has unique goals, investment horizons, risk tolerance, liquidity needs, ESG/sector exclusions, and allocation bounds. The system must continuously monitor market conditions, optimize allocations, and execute trades with **zero compliance breaches and zero unsuitable trades**.
