@@ -1,0 +1,60 @@
+name: Verify & Deploy Live Demo
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11.9
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+          cache: "pip"
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run full test suite
+        run: pytest -v
+
+      - name: Run 50-client 504-day simulation & generate dashboard
+        run: python -m src.main --bench
+
+      - name: Prepare GitHub Pages site
+        run: |
+          mkdir -p _site
+          cp outputs/dashboard.html _site/index.html
+          cp outputs/benchmarks.json _site/benchmarks.json
+          cp outputs/benchmarks.md _site/benchmarks.md
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

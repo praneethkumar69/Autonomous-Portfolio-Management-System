@@ -22,7 +22,7 @@ Specialized agents coordinate under a centralized `Orchestrator`:
 **Decision trade-offs:** Safety and suitability take strict priority over aggressive returns; deterministic rule-based validation replaces probabilistic LLM-only decisions, and infeasible constraints fall back safely to hold/de-risk.
 
 ## 3. User Interface Design
-`src/dashboard/render.py` generates a static, self-contained `outputs/dashboard.html` (inline CSS/SVG/JS, zero CDN) providing: a 50-client overview table, per-client allocation bars and 24-month NAV inspector, risk-exposure vs. volatility-ceiling charts, simulated market regime and `±30%` shock updates, filterable trade/approval history, SHA-256 audit logs, and a two-year risk-bucket vs. equal-weight benchmark comparison chart.
+`src/dashboard/render.py` generates a static, self-contained `outputs/dashboard.html` (hosted live at https://praneethkumar69.github.io/Autonomous-Portfolio-Management-System/ via GitHub Pages) providing: a 50-client overview table, per-client allocation bars and 24-month NAV inspector, risk-exposure vs. volatility-ceiling charts, simulated market regime and `±30%` shock updates, filterable trade/approval history, SHA-256 audit logs, and a two-year risk-bucket vs. equal-weight benchmark comparison chart.
 
 ## 4. System Architecture & Technical Approach
 Optimization solves the long-only mean-variance problem per client:
